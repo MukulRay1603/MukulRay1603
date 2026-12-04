@@ -283,7 +283,7 @@ PROJECTS = [
          minis=[], tags=['LangGraph', 'Critic agent', 'Groq', 'Gradio']),
     dict(slug='irminsul', acc='dendro', kicker='CITED RAG · LLMOPS · LIVE BETA', name='Irminsul',
          sub='Leak-free Genshin assistant that cites every answer', metric='91.3%', mlabel='126 of 138 live answers correct, every question scored; 24/24 leak and safety probes',
-         minis=[('91.4%', 'right source in top 8'), ('$0', 'running cost')], tags=['Hybrid search', 'FastAPI', 'ONNX', 'GitHub Actions']),
+         minis=[('91.4%', 'right source in top 8')], tags=['Hybrid search', 'FastAPI', 'ONNX', 'GitHub Actions']),
     dict(slug='docpilot', acc='cryo', kicker='SECURE DOCUMENT AI', name='DocPilot',
          sub='Secure document Q&A service', metric='4× smaller', mlabel='model with ONNX INT8, 2–3× faster per inference on CPU',
          minis=[], tags=['FastAPI', 'Hybrid search', 'RBAC', 'Web UI']),
