@@ -269,7 +269,7 @@ PROJECTS = [
          minis=[], tags=['LangGraph', 'FastAPI', 'LLM failover', 'Team of 5']),
     dict(slug='promise', acc='gold', kicker='CIVIC DOCUMENT AI · GDG AI FOR GOOD', name='Promise Ledger',
          sub="Checks a housing deal's affordable-home promises against its public records", metric='811 pages',
-         mlabel='of county records read for $0.59; 29 of 31 promises found on a hand-checked record',
+         mlabel='of county records read for $0.59; 29 of 31 commitments found on a hand-checked real deal',
          minis=[], tags=['Gemini', 'FastAPI', 'Cloud Run', 'Firestore']),
     dict(slug='nemesis', acc='pyro', kicker='REINFORCEMENT LEARNING · SELF-PLAY', name='Nemesis',
          sub='Unity boss driven by a PPO policy, trained against an RL hunter', metric='70% → 50%',
