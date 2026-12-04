@@ -150,7 +150,7 @@ def constellation(svg, t, pts, cls, delay):
 # ───────────────────────── banner ─────────────────────────
 def banner(t, mode):
     W, H = 880, 330
-    s = SVG(W, H, 'Mukul Rayana. AI/ML Engineer: agentic AI, LLMOps, RAG and reinforcement learning for game AI.')
+    s = SVG(W, H, 'Mukul Rayana. AI Engineer and Forward Deployed Engineer: agentic AI, LLMOps, RAG and reinforcement learning for game AI.')
     s.add(f'<defs><radialGradient id="glow" cx="50%" cy="44%" r="60%"><stop offset="0" stop-color="{t["gold"]}" stop-opacity=".16"/>'
           f'<stop offset="1" stop-color="{t["gold"]}" stop-opacity="0"/></radialGradient>'
           f'<linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["bg2"]}"/><stop offset="1" stop-color="{t["bg"]}"/></linearGradient>'
@@ -171,7 +171,7 @@ def banner(t, mode):
     s.css.append('.shoot{opacity:0;animation:shoot 11s ease-in 3s infinite}'
                  '@keyframes shoot{0%{opacity:0;transform:translate(760px,30px) rotate(160deg)}3%{opacity:1}'
                  '10%{opacity:0;transform:translate(590px,95px) rotate(160deg)}100%{opacity:0;transform:translate(590px,95px) rotate(160deg)}}')
-    s.text(W / 2, 74, 'AI / ML ENGINEER', size=15, fill=t['gold'], weight=800, anchor='middle', ls=5)
+    s.text(W / 2, 74, 'AI ENGINEER · FORWARD DEPLOYED ENGINEER', size=15, fill=t['gold'], weight=800, anchor='middle', ls=4)
     size = 66
     w1, w2, gap = width('MUKUL', 'serif', size, True), width('RAYANA', 'serif', size, True), 20
     x0 = W / 2 - (w1 + gap + w2) / 2
@@ -237,7 +237,7 @@ HIGHLIGHTS = [
     ('1st place', 'UMD Smith Agentic AI Challenge 2026', 'PharmaChain, an 8-agent LangGraph system for pharma cold-chain risk', '$4K prize · Team Synapse'),
     ('3× faster', 'Production QA inference at BeeBox Studios', 'P95 latency 185 → 62 ms after ONNX export and INT8 quantization', 'AI Research Intern'),
     ('IEEE', 'Published at IDCIoT 2024', 'Voice-driven panoramic VR generation: speech to 360° scenes', 'Peer-reviewed paper'),
-    ('3 live demos', 'Agents and RAG you can try right now', 'Hosted on Vercel and Hugging Face Spaces', 'PharmaChain · RECON · Irminsul'),
+    ('4 live demos', 'Agents, RAG and document AI to try now', 'Hosted on Vercel, Hugging Face Spaces and Google Cloud', 'PharmaChain · Promise Ledger · RECON · Irminsul'),
 ]
 
 
@@ -245,7 +245,7 @@ def highlights(t, mode):
     W, gap, ch = 880, 16, 172
     cw = (W - gap) / 2
     H = ch * 2 + gap + 4
-    s = SVG(W, H, 'Highlights: 1st place at the UMD Smith Agentic AI Challenge 2026; 3x faster production QA inference at BeeBox Studios; IEEE IDCIoT 2024 publication; 3 live demos.')
+    s = SVG(W, H, 'Highlights: 1st place at the UMD Smith Agentic AI Challenge 2026; 3x faster production QA inference at BeeBox Studios; IEEE IDCIoT 2024 publication; 4 live demos.')
     s.add(f'<defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["gold_lo"]}"/>'
           f'<stop offset=".5" stop-color="{t["gold_hi"]}"/><stop offset="1" stop-color="{t["gold"]}"/></linearGradient></defs>')
     for i, (v, l, sub, x_) in enumerate(HIGHLIGHTS):
@@ -267,9 +267,14 @@ PROJECTS = [
     dict(slug='pharmachain', acc='anemo', kicker='MULTI-AGENT · 1ST PLACE, $4K', name='PharmaChain',
          sub='AI cargo monitor for pharma cold-chain risk', metric='12–15 s', mlabel='from alert to an approved plan, vs the usual 6–8 hours',
          minis=[], tags=['LangGraph', 'FastAPI', 'LLM failover', 'Team of 5']),
-    dict(slug='nemesis', acc='pyro', kicker='REINFORCEMENT LEARNING', name='Nemesis',
-         sub='Distributed RL boss AI with real-time LLM narration', metric='+85%', mlabel='longer survival than a scripted FSM boss',
-         minis=[('2.6×', 'Ray RLlib, 1 → 8 workers'), ('<2 ms', 'per frame in Unity Sentis')], tags=['PPO', 'Ray RLlib', 'ONNX', 'Unity Sentis']),
+    dict(slug='promise', acc='gold', kicker='CIVIC DOCUMENT AI · GDG AI FOR GOOD', name='Promise Ledger',
+         sub="Checks a housing deal's affordable-home promises against its public records", metric='811 pages',
+         mlabel='of county records read for $0.59; 29 of 31 promises found on a hand-checked record',
+         minis=[], tags=['Gemini', 'FastAPI', 'Cloud Run', 'Firestore']),
+    dict(slug='nemesis', acc='pyro', kicker='REINFORCEMENT LEARNING · SELF-PLAY', name='Nemesis',
+         sub='Unity boss driven by a PPO policy, trained against an RL hunter', metric='70% → 50%',
+         mlabel='special-attack share vs the same learned hunters, before and after self-play',
+         minis=[], tags=['Self-play', 'PPO', 'ONNX', 'Unity Sentis']),
     dict(slug='empathrag', acc='hydro', kicker='AI SAFETY · RESEARCH PROTOTYPE', name='EmpathRAG',
          sub='Safety guardrail for an emotion-aware RAG assistant', metric='0.9629', mlabel='crisis recall on held-out test data (research prototype)',
          minis=[('1.67M', 'vector FAISS index'), ('0.88', 'emotion alignment (BM25: 0.30)')], tags=['DeBERTa', 'FAISS', 'Captum', 'Mistral 7B']),
@@ -277,8 +282,8 @@ PROJECTS = [
          sub='Multi-agent ML research navigator', metric='44% vs 0%', mlabel='of stale claims caught, vs a single-pass RAG baseline',
          minis=[], tags=['LangGraph', 'Critic agent', 'Groq', 'Gradio']),
     dict(slug='irminsul', acc='dendro', kicker='CITED RAG · LLMOPS · LIVE BETA', name='Irminsul',
-         sub='Leak-free Genshin assistant that cites every answer', metric='95.8%', mlabel='of the live test set scored, all 19 leak and safety probes handled',
-         minis=[('0.946', 'right source in top 8'), ('$0', 'running cost')], tags=['Hybrid search', 'FastAPI', 'ONNX', 'GitHub Actions']),
+         sub='Leak-free Genshin assistant that cites every answer', metric='91.3%', mlabel='126 of 138 live answers correct, every question scored; 24/24 leak and safety probes',
+         minis=[('91.4%', 'right source in top 8'), ('$0', 'running cost')], tags=['Hybrid search', 'FastAPI', 'ONNX', 'GitHub Actions']),
     dict(slug='docpilot', acc='cryo', kicker='SECURE DOCUMENT AI', name='DocPilot',
          sub='Secure document Q&A service', metric='4× smaller', mlabel='model with ONNX INT8, 2–3× faster per inference on CPU',
          minis=[], tags=['FastAPI', 'Hybrid search', 'RBAC', 'Web UI']),
@@ -305,6 +310,10 @@ def illo(svg, t, slug, a, cx, cy):
           f'<path d="{d}" stroke-opacity=".25"/><path d="{d}" pathLength="100" class="ecg"/>'
           f'<circle cx="52" cy="-30" r="4" fill="{a}" class="blink"/>')
         css('.ecg{stroke-dasharray:28 72;animation:ecg 2.6s linear infinite}@keyframes ecg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}')
+    elif slug == 'promise':     # a record page with a checked receipt line
+        g(f'<path d="M-32 -42H32V42H-32Z" fill="{t["surface"]}"/><path d="M-20 -26H20M-20 -12H20M-20 2H6" stroke-opacity=".5"/>'
+          f'<path d="M-6 22L4 32L24 10" stroke-width="3" pathLength="100" class="tick"/>')
+        css('.tick{stroke-dasharray:100;animation:tick 3.2s ease-in-out infinite}@keyframes tick{0%{stroke-dashoffset:100}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}')
     elif slug == 'nemesis':     # the boss's eye, watching
         g(f'<circle r="44" stroke-dasharray="6 9" stroke-opacity=".6" class="rot"/>'
           f'<path d="M-40 0Q0 -34 40 0Q0 34 -40 0Z"/><circle r="11" fill="{a}" class="pulse"/>'
@@ -370,13 +379,13 @@ def card(t, mode, p):
 
 def now_strip(t, mode):
     W, H = 880, 96
-    s = SVG(W, H, 'Now: open to AI/ML Engineer roles. Latest build: Irminsul v1, cited answers. Latest research: human vs AI playtesters.')
+    s = SVG(W, H, 'Now: open to AI/ML roles. Latest build: Promise Ledger, civic document AI. Latest result: Nemesis 3.0 self-play boss.')
     panel(s, t, 0, 0, W, H)
     ok = t['acc']['anemo']
     s.add(f'<circle cx="34" cy="48" r="7" fill="{ok}"/><circle cx="34" cy="48" r="7" fill="none" stroke="{ok}" stroke-width="2" class="ping"/>')
     s.css.append('.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}'
                  '@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}')
-    items = [('NOW', 'Open to AI/ML roles'), ('LATEST BUILD', 'Irminsul v1, cited answers'), ('LATEST RESEARCH', 'Human vs AI playtesters')]
+    items = [('NOW', 'Open to AI/ML roles'), ('LATEST BUILD', 'Promise Ledger'), ('LATEST RESULT', 'Nemesis 3.0 self-play')]
     colw = (W - 60) / 3
     for i, (k, v) in enumerate(items):
         x = 58 + i * colw
@@ -425,7 +434,7 @@ def footer(t, mode):
 BUTTONS = [('portfolio', 'Portfolio', 'globe', True), ('resume', 'Resumé', 'doc', False),
            ('linkedin', 'LinkedIn', 'linkedin', False), ('hf', 'Hugging Face', 'hf', False),
            ('email', 'Email', 'mail', False),
-           ('demo-pharmachain', 'PharmaChain', 'play', False), ('demo-recon', 'RECON', 'play', False),
+           ('demo-pharmachain', 'PharmaChain', 'play', False), ('demo-promise', 'Promise Ledger', 'play', False), ('demo-recon', 'RECON', 'play', False),
            ('demo-irminsul', 'Irminsul', 'play', False), ('demo-eldervale', 'Play Eldervale', 'play', False)]
 TITLES = [('highlights', 'Highlights'), ('work', 'Featured Work'), ('live', 'Try It Live'),
           ('toolkit', 'Toolkit'), ('journal', 'From the Journal')]
