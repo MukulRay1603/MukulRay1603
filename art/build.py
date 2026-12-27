@@ -7,7 +7,7 @@ SVGs need nothing from the network.
     pip install fonttools brotli
     python art/build.py
 """
-import base64, io, os
+import base64, io, math, os, sys
 from html import escape
 from fontTools.ttLib import TTFont
 from fontTools.subset import Subsetter, Options
@@ -116,25 +116,6 @@ def rune(svg, t, cx, cy, s, spin=True):
                        '@keyframes spin{to{transform:rotate(360deg)}}')
 
 
-def panel(svg, t, x, y, w, h, accent=None, r=16):
-    a = accent or t['gold']
-    svg.add(f'<rect x="{x + .75}" y="{y + .75}" width="{w - 1.5}" height="{h - 1.5}" rx="{r}" fill="{t["surface"]}" stroke="{t["line2"]}" stroke-width="1.5"/>')
-    # gold diamond filigree, as on the site's panels
-    for (dx, dy) in ((x + 28, y), (x + w - 28, y + h)):
-        svg.add(f'<path d="M{dx} {dy - 4}l4 4-4 4-4-4z" fill="{a}"/>')
-
-
-def wrap(text, kind, size, maxw, bold=False):
-    words, lines, cur = text.split(), [], ''
-    for w_ in words:
-        t_ = (cur + ' ' + w_).strip()
-        if width(t_, kind, size, bold) > maxw and cur:
-            lines.append(cur); cur = w_
-        else:
-            cur = t_
-    return lines + [cur]
-
-
 def constellation(svg, t, pts, cls, delay):
     """Stars joined by a line that draws itself, holds, then fades."""
     d = 'M' + ' L'.join(f'{x} {y}' for x, y in pts)
@@ -149,48 +130,65 @@ def constellation(svg, t, pts, cls, delay):
 
 # ───────────────────────── banner ─────────────────────────
 def banner(t, mode):
-    W, H = 880, 330
-    s = SVG(W, H, 'Mukul Rayana. AI Engineer and Forward Deployed Engineer: agentic AI, LLMOps, RAG and reinforcement learning for game AI.')
-    s.add(f'<defs><radialGradient id="glow" cx="50%" cy="44%" r="60%"><stop offset="0" stop-color="{t["gold"]}" stop-opacity=".16"/>'
+    """The one drawn piece on the page: the name, the role, and the ring of stars from the portfolio's first screen."""
+    W, H = 880, 232
+    s = SVG(W, H, 'Mukul Rayana, AI Engineer and Forward Deployed Engineer')
+    s.add(f'<defs><radialGradient id="glow" cx="80%" cy="50%" r="55%"><stop offset="0" stop-color="{t["gold"]}" stop-opacity=".17"/>'
           f'<stop offset="1" stop-color="{t["gold"]}" stop-opacity="0"/></radialGradient>'
-          f'<linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["bg2"]}"/><stop offset="1" stop-color="{t["bg"]}"/></linearGradient>'
+          f'<linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["bg2"]}"/><stop offset="1" stop-color="{t["bg"]}"/></linearGradient>'
           f'<linearGradient id="goldtx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["gold"]}"/>'
           f'<stop offset=".40" stop-color="{t["gold"]}"/><stop offset=".5" stop-color="{"#fff7dd" if mode == "dark" else "#e0b45a"}"/>'
-          f'<stop offset=".60" stop-color="{t["gold"]}"/>'
-          f'<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;1 0" keyTimes="0;.4;1" dur="7s" repeatCount="indefinite"/>'
-          f'<stop offset="1" stop-color="{t["gold"]}"/></linearGradient></defs>')
-    s.add(f'<rect width="{W}" height="{H}" rx="18" fill="url(#bgg)"/><rect width="{W}" height="{H}" rx="18" fill="url(#glow)"/>')
-    stars(s, t, 70, 7, (10, 10, W - 10, H - 10))
-    rune(s, t, W / 2, 150, .44)
-    constellation(s, t, [(40, 270), (85, 228), (140, 240), (172, 190), (228, 168), (205, 118)], 'c1', 0)
-    constellation(s, t, [(840, 70), (792, 108), (740, 94), (702, 140), (660, 128), (682, 210)], 'c2', 6)
-    s.add(f'<g transform="translate({W / 2} 150)"><g class="orbit"><circle cx="128" cy="0" r="3" fill="{t["gold_hi"]}"/>'
-          f'<circle cx="128" cy="0" r="8" fill="{t["gold_hi"]}" opacity=".18"/></g></g>')
-    s.css.append('.orbit{animation:spin 26s linear infinite}')
-    s.add(f'<g class="shoot"><path d="M0 0h-90" stroke="{t["gold_hi"]}" stroke-width="1.5" stroke-linecap="round" opacity=".8"/></g>')
-    s.css.append('.shoot{opacity:0;animation:shoot 11s ease-in 3s infinite}'
-                 '@keyframes shoot{0%{opacity:0;transform:translate(760px,30px) rotate(160deg)}3%{opacity:1}'
-                 '10%{opacity:0;transform:translate(590px,95px) rotate(160deg)}100%{opacity:0;transform:translate(590px,95px) rotate(160deg)}}')
-    s.text(W / 2, 74, 'AI ENGINEER · FORWARD DEPLOYED ENGINEER', size=15, fill=t['gold'], weight=800, anchor='middle', ls=4)
-    size = 66
-    w1, w2, gap = width('MUKUL', 'serif', size, True), width('RAYANA', 'serif', size, True), 20
-    x0 = W / 2 - (w1 + gap + w2) / 2
-    s.text(x0, 168, 'MUKUL', 'serif', size, t['title'], 700, ls=1.5)
-    s.text(x0 + w1 + gap, 168, 'RAYANA', 'serif', size, 'url(#goldtx)', 700, ls=1.5)
-    s.add(f'<path d="M{W / 2 - 140} 196h124M{W / 2 + 16} 196h124" stroke="{t["gold"]}" stroke-opacity=".6"/>'
-          f'<path d="M{W / 2} 191l5 5-5 5-5-5z" fill="{t["gold"]}"/>')
-    for i, line in enumerate(['Agentic AI & multi-agent systems', 'LLMOps, RAG & fine-tuning in production',
-                              'Reinforcement learning for game AI']):
-        s.text(W / 2, 238, line, size=22, fill=t['text'], weight=700, anchor='middle',
-               extra=f'class="cyc" style="animation-delay:{i * 4}s"')
-    s.css.append('.cyc{opacity:0;transform-box:fill-box;transform-origin:center;animation:cyc 12s ease-in-out infinite}'
-                 '@keyframes cyc{0%{opacity:0;transform:translateY(10px)}6%,29%{opacity:1;transform:none}'
-                 '35%,100%{opacity:0;transform:translateY(-8px)}}'
-                 '@media (prefers-reduced-motion:reduce){.cyc{opacity:0}.cyc:first-of-type{opacity:1}}')
-    s.text(W / 2, 276, 'M.S. Applied Machine Learning, University of Maryland', size=16.5, fill=t['muted'], anchor='middle')
+          f'<stop offset=".60" stop-color="{t["gold"]}"/><stop offset="1" stop-color="{t["gold"]}"/>'
+          f'<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;1 0" keyTimes="0;.3;1" dur="9s" repeatCount="indefinite"/>'
+          f'</linearGradient></defs>')
+    s.add(f'<rect width="{W}" height="{H}" rx="16" fill="url(#bgg)"/><rect width="{W}" height="{H}" rx="16" fill="url(#glow)"/>')
+    stars(s, t, 34, 7, (590, 12, W - 12, H - 12))
+    cx, cy = 716, H / 2
+    rune(s, t, cx, cy, .36)
+    for r, o in ((60, .55), (92, .32)):
+        s.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["gold"]}" stroke-opacity="{o}"/>')
+    # five projects, five lit stars on the ring, as on the site
+    for k, (a, c) in enumerate(zip((-56, -28, 0, 28, 56), ('anemo', 'gold', 'dendro', 'electro', 'cryo'))):
+        x, y = cx + 92 * math.cos(math.radians(a)), cy + 92 * math.sin(math.radians(a))
+        s.add(f'<g transform="translate({x:.1f} {y:.1f})"><path d="M0-6.500 6.500 0 0 6.500-6.500 0z" fill="{t["acc"][c]}" class="lit" style="animation-delay:{k * 1.4:.1f}s"/></g>')
+    s.css.append('.lit{animation:lit 7s ease-in-out infinite}@keyframes lit{0%,24%,100%{transform:none}10%{transform:scale(1.7)}}')
+    s.add(f'<g transform="translate({cx} {cy})"><g class="orbit"><circle cx="-60" cy="0" r="3.500" fill="{t["gold_hi"]}"/>'
+          f'<circle cx="-60" cy="0" r="9" fill="{t["gold_hi"]}" opacity=".18"/></g></g>')
+    s.css.append('.orbit{animation:spin 26s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}')
+    size = 62
+    s.text(44, 112, 'MUKUL', 'serif', size, t['title'], 700, ls=1.5)
+    s.text(44 + width('MUKUL', 'serif', size, True) + 26, 112, 'RAYANA', 'serif', size, 'url(#goldtx)', 700, ls=1.5)
+    s.add(f'<path d="M46 138h150" stroke="{t["gold"]}" stroke-opacity=".7" stroke-width="1.500"/><path d="M204 133l5 5-5 5-5-5z" fill="{t["gold"]}"/>')
+    s.text(45, 181, 'AI Engineer', size=27, fill=t['title'], weight=800)
+    s.text(45 + width('AI Engineer', 'sans', 27, True) + 12, 181, '· Forward Deployed Engineer', size=27, fill=t['text'], weight=500)
+    s.css.append('@media (prefers-reduced-motion:reduce){*{animation:none!important}}')
     s.save(f'banner-{mode}.svg')
 
-# ───────────────────────── buttons ─────────────────────────
+
+# ───────────────────────── project pictures ─────────────────────────
+SHOTS = ['pharmachain', 'promise-ledger', 'irminsul', 'nemesis31', 'recon']
+
+
+def shot(name, folder):
+    """A real screenshot from the portfolio, 16:9, rounded, with the site's thin gold edge."""
+    from PIL import Image, ImageDraw, ImageChops
+    W, H, k = 640, 360, 3
+    im = Image.open(os.path.join(folder, name + '-poster.webp')).convert('RGB')
+    h = round(im.width * 9 / 16); im = im.crop((0, 0, im.width, min(h, im.height))).resize((W, H), Image.LANCZOS)
+    m = Image.new('L', (W * k, H * k), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, W * k - 1, H * k - 1), 22 * k, fill=255)
+    e = Image.new('L', (W * k, H * k), 0); ImageDraw.Draw(e).rounded_rectangle((k, k, W * k - k - 1, H * k - k - 1), 21 * k, outline=170, width=2 * k)
+    m, e = m.resize((W, H), Image.LANCZOS), e.resize((W, H), Image.LANCZOS)
+    im = Image.composite(Image.new('RGB', (W, H), '#b8965a'), im, e); im.putalpha(m)
+    name = name.replace('31', '')
+    tall = Image.new('RGBA', (W, H + 22), (0, 0, 0, 0)); tall.paste(im, (0, 0))   # a little air above the heading on phones
+    tall.save(os.path.join(OUT, name + '.webp'), quality=82, method=6)
+    # wide screens get the same picture at 380 px so the words sit beside it; phones get the full width with the words below
+    buf = io.BytesIO(); im.save(buf, 'WEBP', quality=84, method=6)
+    with open(os.path.join(OUT, name + '-side.svg'), 'w', encoding='utf-8') as fh:
+        fh.write('<svg xmlns="http://www.w3.org/2000/svg" width="380" height="214" viewBox="0 0 640 360">'
+                 f'<image width="640" height="360" href="data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"/></svg>')
+
+
 ICONS = {
     'globe': '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
     'doc': '<path d="M6 2.5h8l4.5 4.5v14.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h4.5M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="1.6"/>',
@@ -219,231 +217,14 @@ def button(t, mode, name, label, icon, primary=False):
     s.save(f'btn-{name}-{mode}.svg')
 
 
-# ───────────────────────── section titles ─────────────────────────
-def title(t, mode, name, label):
-    W, H = 880, 56
-    s = SVG(W, H, label)
-    tw = width(label.upper(), 'serif', 25, True) + len(label) * 2
-    s.add(f'<path d="M3 30l6-6 6 6-6 6z" fill="{t["gold"]}"/>')
-    s.text(25, 39, label.upper(), 'serif', 25, t['title'], 700, ls=2)
-    s.add(f'<path d="M{34 + tw} 30H{W - 3}" stroke="{t["gold"]}" stroke-opacity=".45"/>')
-    s.add(f'<circle cx="{34 + tw}" cy="30" r="2.6" fill="{t["gold_hi"]}" class="run"/>')
-    s.css.append(f'.run{{animation:run 9s ease-in-out infinite}}@keyframes run{{0%{{transform:translateX(0);opacity:0}}'
-                 f'10%{{opacity:1}}60%{{transform:translateX({W - 40 - tw:.0f}px);opacity:0}}100%{{opacity:0}}}}')
-    s.save(f'title-{name}-{mode}.svg')
-
-# ───────────────────────── highlights ─────────────────────────
-HIGHLIGHTS = [
-    ('1st place', 'UMD Smith Agentic AI Challenge 2026', 'PharmaChain, an 8-agent LangGraph system for pharma cold-chain risk', '$4K prize · Team Synapse'),
-    ('3× faster', 'Production QA inference at BeeBox Studios', 'P95 latency 185 → 62 ms after ONNX export and INT8 quantization', 'AI Research Intern'),
-    ('IEEE', 'Published at IDCIoT 2024', 'Voice-driven panoramic VR generation: speech to 360° scenes', 'Peer-reviewed paper'),
-    ('4 live demos', 'Agents, RAG and document AI to try now', 'Hosted on Vercel, Hugging Face Spaces and Google Cloud', 'PharmaChain · Promise Ledger · RECON · Irminsul'),
-]
-
-
-def highlights(t, mode):
-    W, gap, ch = 880, 16, 172
-    cw = (W - gap) / 2
-    H = ch * 2 + gap + 4
-    s = SVG(W, H, 'Highlights: 1st place at the UMD Smith Agentic AI Challenge 2026; 3x faster production QA inference at BeeBox Studios; IEEE IDCIoT 2024 publication; 4 live demos.')
-    s.add(f'<defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["gold_lo"]}"/>'
-          f'<stop offset=".5" stop-color="{t["gold_hi"]}"/><stop offset="1" stop-color="{t["gold"]}"/></linearGradient></defs>')
-    for i, (v, l, sub, x_) in enumerate(HIGHLIGHTS):
-        x, y = (i % 2) * (cw + gap), 2 + (i // 2) * (ch + gap)
-        panel(s, t, x, y, cw, ch)
-        s.add(f'<rect x="{x + .75}" y="{y + .75}" width="{cw - 1.5}" height="{ch - 1.5}" rx="16" fill="none" stroke="{t["gold_hi"]}" '
-              f'stroke-width="2" pathLength="1000" class="trail" style="animation-delay:-{i * 2.5}s"/>')
-        s.text(x + 26, y + 50, v, 'serif', 32, 'url(#foil)' if i == 0 else t['gold_hi'], 700)
-        s.text(x + 26, y + 82, l, size=17.5, fill=t['title'], weight=800)
-        for j, ln in enumerate(wrap(sub, 'sans', 15, cw - 52)[:2]):
-            s.text(x + 26, y + 108 + j * 20, ln, size=15, fill=t['muted'])
-        s.text(x + 26, y + ch - 20, x_, size=14, fill=t['gold'], weight=800)
-    s.css.append('.trail{stroke-dasharray:90 910;animation:trail 10s linear infinite;opacity:.85}'
-                 '@keyframes trail{to{stroke-dashoffset:-1000}}')
-    s.save(f'highlights-{mode}.svg')
-
-# ───────────────────────── project cards ─────────────────────────
-PROJECTS = [
-    dict(slug='pharmachain', acc='anemo', kicker='MULTI-AGENT · 1ST PLACE, $4K', name='PharmaChain',
-         sub='AI cargo monitor for pharma cold-chain risk', metric='12–15 s', mlabel='from alert to an approved plan, vs the usual 6–8 hours',
-         minis=[], tags=['LangGraph', 'FastAPI', 'LLM failover', 'Team of 5']),
-    dict(slug='promise', acc='gold', kicker='CIVIC DOCUMENT AI · GDG AI FOR GOOD', name='Promise Ledger',
-         sub="Checks a housing deal's affordable-home promises against its public records", metric='811 pages',
-         mlabel='of county records read for $0.59; 29 of 31 commitments found on a hand-checked real deal',
-         minis=[], tags=['Gemini', 'FastAPI', 'Cloud Run', 'Firestore']),
-    dict(slug='nemesis', acc='pyro', kicker='REINFORCEMENT LEARNING · SELF-PLAY', name='Nemesis',
-         sub='Unity boss driven by a PPO policy, trained against an RL hunter', metric='35% → 48%',
-         mlabel='boss wins vs the strongest 3.0 hunter, before and after the 3.1 stamina rule',
-         minis=[], tags=['Self-play', 'PPO', 'ONNX', 'Unity Sentis']),
-    dict(slug='empathrag', acc='hydro', kicker='AI SAFETY · RESEARCH PROTOTYPE', name='EmpathRAG',
-         sub='Safety guardrail for an emotion-aware RAG assistant', metric='0.9629', mlabel='crisis recall on held-out test data (research prototype)',
-         minis=[('1.67M', 'vector FAISS index'), ('0.88', 'emotion alignment (BM25: 0.30)')], tags=['DeBERTa', 'FAISS', 'Captum', 'Mistral 7B']),
-    dict(slug='recon', acc='electro', kicker='AGENTIC RESEARCH', name='RECON',
-         sub='Multi-agent ML research navigator', metric='44% vs 0%', mlabel='of stale claims caught, vs a single-pass RAG baseline',
-         minis=[], tags=['LangGraph', 'Critic agent', 'Groq', 'Gradio']),
-    dict(slug='irminsul', acc='dendro', kicker='CITED RAG · LLMOPS · LIVE BETA', name='Irminsul',
-         sub='Leak-free Genshin assistant that cites every answer', metric='91.3%', mlabel='126 of 138 live answers correct, every question scored; 24/24 leak and safety probes',
-         minis=[('91.4%', 'right source in top 8')], tags=['Hybrid search', 'FastAPI', 'ONNX', 'GitHub Actions']),
-    dict(slug='docpilot', acc='cryo', kicker='SECURE DOCUMENT AI', name='DocPilot',
-         sub='Secure document Q&A service', metric='4× smaller', mlabel='model with ONNX INT8, 2–3× faster per inference on CPU',
-         minis=[], tags=['FastAPI', 'Hybrid search', 'RBAC', 'Web UI']),
-    dict(slug='vrgen', acc='gold', kicker='GENERATIVE AI · IEEE IDCIOT 2024', name='Panoramic VR Generation',
-         sub='Peer-reviewed speech → 360° scene pipeline', metric='2.3×', mlabel='throughput from attention slicing + xFormers',
-         minis=[('10 GB', 'VRAM budget'), ('IEEE', 'peer-reviewed')], tags=['Whisper', 'GPT-Neo', 'Stable Diffusion']),
-]
-
-
-def illo(svg, t, slug, a, cx, cy):
-    """A small looping illustration per project, drawn around (cx, cy)."""
-    g = lambda body: svg.add(f'<g transform="translate({cx} {cy})" fill="none" stroke="{a}" stroke-width="2" '
-                             f'stroke-linecap="round" stroke-linejoin="round">{body}</g>')
-    css = svg.css.append
-    css('.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out infinite}'
-        '@keyframes pulse{50%{transform:scale(1.18);opacity:.55}}'
-        '.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 3.6s ease-out infinite}'
-        '@keyframes ripple{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}'
-        '.rot{animation:spin 14s linear infinite}.rotf{animation:spin 4s linear infinite}'
-        '.blink{animation:blink 2.4s ease-in-out infinite}@keyframes blink{50%{opacity:.15}}')
-    if slug == 'pharmachain':   # live telemetry trace with a heartbeat spike
-        d = 'M-62 0H-30L-22 -14L-12 22L-2 -34L8 16L14 0H62'
-        g(f'<rect x="-70" y="-44" width="140" height="88" rx="12" stroke-opacity=".35"/>'
-          f'<path d="{d}" stroke-opacity=".25"/><path d="{d}" pathLength="100" class="ecg"/>'
-          f'<circle cx="52" cy="-30" r="4" fill="{a}" class="blink"/>')
-        css('.ecg{stroke-dasharray:28 72;animation:ecg 2.6s linear infinite}@keyframes ecg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}')
-    elif slug == 'promise':     # a record page with a checked receipt line
-        g(f'<path d="M-32 -42H32V42H-32Z" fill="{t["surface"]}"/><path d="M-20 -26H20M-20 -12H20M-20 2H6" stroke-opacity=".5"/>'
-          f'<path d="M-6 22L4 32L24 10" stroke-width="3" pathLength="100" class="tick"/>')
-        css('.tick{stroke-dasharray:100;animation:tick 3.2s ease-in-out infinite}@keyframes tick{0%{stroke-dashoffset:100}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}')
-    elif slug == 'nemesis':     # the boss's eye, watching
-        g(f'<circle r="44" stroke-dasharray="6 9" stroke-opacity=".6" class="rot"/>'
-          f'<path d="M-40 0Q0 -34 40 0Q0 34 -40 0Z"/><circle r="11" fill="{a}" class="pulse"/>'
-          f'<path d="M-52 -40l10 10M52 -40l-10 10M-52 40l10-10M52 40l-10-10" stroke-opacity=".7"/>')
-    elif slug == 'empathrag':   # a guardrail shield with care rippling out
-        g(f'<circle r="30" class="ripple"/><circle r="30" class="ripple" style="animation-delay:1.8s"/>'
-          f'<path d="M0 -36L28 -24V2C28 20 14 32 0 38C-14 32 -28 20 -28 2V-24Z" fill="{t["surface"]}"/>'
-          f'<path d="M0 16C-10 8 -15 2 -15 -5A7 7 0 0 1 0 -9A7 7 0 0 1 15 -5C15 2 10 8 0 16Z" fill="{a}" stroke="none"/>')
-    elif slug == 'recon':       # radar sweep that finds a stale claim
-        svg.add(f'<defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{a}" stop-opacity="0"/>'
-                f'<stop offset="1" stop-color="{a}" stop-opacity=".55"/></linearGradient></defs>')
-        g(f'<circle r="44" stroke-opacity=".5"/><circle r="28" stroke-opacity=".35"/><circle r="12" stroke-opacity=".3"/>'
-          f'<g class="rotf"><path d="M0 0L44 0A44 44 0 0 0 31 -31Z" fill="url(#sw)" stroke="none"/></g>'
-          f'<circle cx="20" cy="-18" r="3.5" fill="{a}" stroke="none" class="blink"/>'
-          f'<circle cx="-24" cy="14" r="3.5" fill="{a}" stroke="none" class="blink" style="animation-delay:1.2s"/>')
-        css('.rotf{animation-duration:3.2s}')
-    elif slug == 'irminsul':    # the world tree, leaves glowing in turn
-        leaves = [(-30, -26), (-12, -40), (10, -42), (30, -28), (-36, -6), (36, -8), (0, -24)]
-        lv = ''.join(f'<circle cx="{x}" cy="{y}" r="7" fill="{a}" stroke="none" class="blink" style="animation-delay:{i * .35:.2f}s"/>'
-                     for i, (x, y) in enumerate(leaves))
-        g(f'<path d="M0 44V-6M0 16L-22 -2M0 6L22 -10M0 -6L-14 -26M0 -6L14 -30M-22 -2L-34 -8M22 -10L34 -10"/>'
-          f'<path d="M-40 44Q-20 36 0 44Q20 36 40 44" stroke-opacity=".6"/>{lv}')
-    elif slug == 'docpilot':    # a document scanned under a lock
-        g(f'<path d="M-30 -42H14L32 -24V42H-30Z" fill="{t["surface"]}"/><path d="M14 -42V-24H32" />'
-          f'<path d="M-18 -16H20M-18 -4H20M-18 8H20M-18 20H8" stroke-opacity=".5"/>'
-          f'<path d="M-36 -20H38" stroke-width="3" class="scan"/>'
-          f'<rect x="22" y="22" width="22" height="18" rx="4" fill="{a}" stroke="none"/><path d="M27 22V16A6 6 0 0 1 39 16V22"/>')
-        css('.scan{animation:scan 2.8s ease-in-out infinite alternate}@keyframes scan{from{transform:translateY(-14px)}to{transform:translateY(46px)}}')
-    elif slug == 'eldervale':   # one hums, one weaves: a note flows between two heroes
-        g(f'<circle cx="-46" cy="10" r="10" fill="{a}" stroke="none"/><circle cx="46" cy="10" r="10" fill="{t["acc"]["anemo"]}" stroke="none"/>'
-          f'<path d="M-34 10C-18 -20 18 40 34 10" stroke-opacity=".3"/><path d="M-34 10C-18 -20 18 40 34 10" pathLength="100" class="flow"/>'
-          f'<path d="M-6 -28V-44L6 -47V-31" stroke-width="2.2" class="pulse"/><circle cx="-9" cy="-28" r="4" fill="{a}" stroke="none" class="pulse"/>')
-        css('.flow{stroke-dasharray:22 78;animation:ecg 2.4s linear infinite}@keyframes ecg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}')
-    elif slug == 'vrgen':       # a 360° sphere turning
-        g(f'<circle r="42"/><ellipse rx="42" ry="14" stroke-opacity=".5"/><ellipse rx="42" ry="30" stroke-opacity=".3"/>'
-          f'<ellipse rx="16" ry="42" class="turn"/><ellipse rx="34" ry="42" stroke-opacity=".35" class="turn" style="animation-delay:-2s"/>')
-        css('.turn{animation:turn 4s ease-in-out infinite}@keyframes turn{50%{transform:scaleX(-1)}}')
-
-
-def card(t, mode, p):
-    W, H = 430, 286
-    a = t['acc'][p['acc']]
-    s = SVG(W, H, f"{p['name']}: {p['sub']}. {p['metric']} {p['mlabel']}.")
-    panel(s, t, 0, 0, W, H, accent=a)
-    s.add(f'<rect x="1.5" y="1.5" width="4.5" height="{H - 3}" rx="2.2" fill="{a}"/>')
-    s.add(f'<g transform="translate({W - 72} 72) scale(.74)">'); illo(s, t, p['slug'], a, 0, 0); s.add('</g>')
-    s.text(26, 38, p['kicker'], size=12, fill=a, weight=800, ls=1.6)
-    nm = 24 if width(p['name'], 'serif', 24, True) < 262 else 19
-    s.text(26, 74, p['name'], 'serif', nm, t['title'], 700, ls=.4)
-    for j, ln in enumerate(wrap(p['sub'], 'sans', 14.5, 262)[:2]):
-        s.text(26, 98 + j * 19, ln, size=14.5, fill=t['muted'])
-    s.text(26, 166, p['metric'], 'serif', 34, t['gold_hi'], 700)
-    for j, ln in enumerate(wrap(p['mlabel'], 'sans', 14.5, W - 52)[:2]):
-        s.text(26, 192 + j * 19, ln, size=14.5, fill=t['text'])
-    x = 26
-    for tag in p['tags']:
-        tw = width(tag, 'sans', 12.5, True) + 22
-        if x + tw > W - 20: break
-        s.add(f'<rect x="{x}" y="{H - 50}" width="{tw:.1f}" height="28" rx="14" fill="none" stroke="{t["line2"]}"/>')
-        s.text(x + tw / 2, H - 31, tag, size=12.5, fill=t['text'], weight=700, anchor='middle')
-        x += tw + 7
-    s.save(f'card-{p["slug"]}-{mode}.svg')
-
-def now_strip(t, mode):
-    W, H = 880, 96
-    s = SVG(W, H, 'Now: open to AI/ML roles. Latest build: Promise Ledger, civic document AI. Latest result: Nemesis 3.0 self-play boss.')
-    panel(s, t, 0, 0, W, H)
-    ok = t['acc']['anemo']
-    s.add(f'<circle cx="34" cy="48" r="7" fill="{ok}"/><circle cx="34" cy="48" r="7" fill="none" stroke="{ok}" stroke-width="2" class="ping"/>')
-    s.css.append('.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}'
-                 '@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}')
-    items = [('NOW', 'Open to AI/ML roles'), ('LATEST BUILD', 'Promise Ledger'), ('LATEST RESULT', 'Nemesis 3.0 self-play')]
-    colw = (W - 60) / 3
-    for i, (k, v) in enumerate(items):
-        x = 58 + i * colw
-        s.text(x, 40, k, size=12.5, fill=t['gold'], weight=800, ls=2.2)
-        s.text(x, 66, v, size=17.5, fill=t['title'], weight=800)
-        if i: s.add(f'<path d="M{x - 18} 24V72" stroke="{t["line2"]}"/>')
-    s.save(f'now-{mode}.svg')
-
-def _lum(h):
-    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
-    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
-
-
-def toolkit(t, mode):
-    import json
-    icons = json.load(open(os.path.join(HERE, 'icons.json')))
-    W, cols, tile, gapy = 880, 8, 64, 108
-    rows = (len(icons) + cols - 1) // cols
-    H = rows * gapy + 8
-    s = SVG(W, H, 'Toolkit: ' + ', '.join(i['label'] for i in icons))
-    surf = _lum(t['surface'].lstrip('#'))
-    cw = W / cols
-    for n, ic in enumerate(icons):
-        cx, y = cw * (n % cols) + cw / 2, 4 + (n // cols) * gapy
-        L = _lum(ic['hex'])
-        ratio = (max(L, surf) + .05) / (min(L, surf) + .05)
-        col = '#' + ic['hex'] if ratio >= 2.4 else t['title']
-        s.add(f'<rect x="{cx - tile / 2}" y="{y}" width="{tile}" height="{tile}" rx="16" fill="{t["surface"]}" '
-              f'stroke="{t["line2"]}" stroke-width="1.5"/>')
-        s.add(f'<svg x="{cx - 17}" y="{y + 15}" width="34" height="34" viewBox="0 0 24 24"><path fill="{col}" d="{ic["path"]}"/></svg>')
-        s.text(cx, y + tile + 24, ic['label'], size=14, fill=t['text'], weight=700, anchor='middle')
-    s.save(f'toolkit-{mode}.svg')
-
-
-# ───────────────────────── footer ─────────────────────────
-def footer(t, mode):
-    W, H = 880, 110
-    s = SVG(W, H, 'Thanks for stopping by.')
-    stars(s, t, 26, 3, (0, 10, W, H - 10))
-    s.add(f'<path d="M{W / 2 - 200} 46h184M{W / 2 + 16} 46h184" stroke="{t["gold"]}" stroke-opacity=".5"/>'
-          f'<path d="M{W / 2} 39l7 7-7 7-7-7z" fill="{t["gold"]}"/>')
-    s.text(W / 2, 88, 'Thanks for stopping by  ·  mukulray1603.github.io', size=16, fill=t['muted'], anchor='middle')
-    s.save(f'footer-{mode}.svg')
-
 BUTTONS = [('portfolio', 'Portfolio', 'globe', True), ('resume', 'Resumé', 'doc', False),
-           ('linkedin', 'LinkedIn', 'linkedin', False), ('hf', 'Hugging Face', 'hf', False),
-           ('email', 'Email', 'mail', False),
-           ('demo-pharmachain', 'PharmaChain', 'play', False), ('demo-promise', 'Promise Ledger', 'play', False), ('demo-recon', 'RECON', 'play', False),
-           ('demo-irminsul', 'Irminsul', 'play', False), ('demo-eldervale', 'Play Eldervale', 'play', False)]
-TITLES = [('highlights', 'Highlights'), ('work', 'Featured Work'), ('live', 'Try It Live'),
-          ('toolkit', 'Toolkit'), ('journal', 'From the Journal')]
+           ('linkedin', 'LinkedIn', 'linkedin', False), ('email', 'Email', 'mail', False)]
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for mode, t in THEMES.items():
-        banner(t, mode); highlights(t, mode); footer(t, mode); now_strip(t, mode); toolkit(t, mode)
+        banner(t, mode)
         for b in BUTTONS: button(t, mode, *b)
-        for n, l in TITLES: title(t, mode, n, l)
-        for p in PROJECTS: card(t, mode, p)
+    if len(sys.argv) > 1:   # python art/build.py <portfolio>/assets/images
+        for n in SHOTS: shot(n, sys.argv[1])
     print('built', len(os.listdir(OUT)), 'files in', os.path.abspath(OUT))

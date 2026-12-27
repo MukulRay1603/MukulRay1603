@@ -1,94 +1,100 @@
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Mukul Rayana, AI Engineer and Forward Deployed Engineer" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Mukul Rayana. AI Engineer and Forward Deployed Engineer: agentic AI, LLMOps, RAG and reinforcement learning for game AI." width="100%"></picture>
+I build agent and RAG systems that real people use. M.S. in Applied Machine Learning, University of Maryland (May 2026). Based in Connecticut and Maryland, open to relocation.
 
-<a href="https://mukulray1603.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio" height="44"></picture></a>
-<a href="https://mukulray1603.github.io/assets/Mukul_Rayana_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="Resumé" height="44"></picture></a>
-<a href="https://linkedin.com/in/mukul-rayana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" height="44"></picture></a>
-<a href="https://huggingface.co/spaces/MukulRay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-hf-dark.svg"><img src="assets/btn-hf-light.svg" alt="Hugging Face" height="44"></picture></a>
-<a href="mailto:ai.mukulray@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email" height="44"></picture></a>
+**Open to AI/ML roles:** AI Engineer, Forward Deployed Engineer, LLMOps and game AI.
 
-<br>
+<a href="https://mukulray1603.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio" height="40"></picture></a> <a href="https://mukulray1603.github.io/assets/Mukul_Rayana_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="Resumé" height="40"></picture></a> <a href="https://linkedin.com/in/mukul-rayana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" height="40"></picture></a> <a href="mailto:ai.mukulray@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email" height="40"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/now-dark.svg"><img src="assets/now-light.svg" alt="Now: open to AI/ML roles. Latest build: Promise Ledger, civic document AI. Latest result: Nemesis 3.0 self-play boss." width="100%"></picture>
+## Highlights
 
-</div>
+- **1st place, $4K prize:** PharmaChain at the UMD Smith Agentic AI Challenge 2026, team of five
+- **3× faster:** production question answering at BeeBox Studios, 185 → 62 ms P95
+- **IEEE published:** voice-driven panoramic VR, IDCIoT 2024 ([paper](https://ieeexplore.ieee.org/document/10467441))
 
-<br>
+## Selected work
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-highlights-dark.svg"><img src="assets/title-highlights-light.svg" alt="Highlights" width="100%"></picture>
+<a href="https://ai-cargo-monitor-prod.vercel.app"><picture><source media="(min-width: 1100px)" srcset="assets/pharmachain-side.svg"><img align="left" src="assets/pharmachain.webp" alt="PharmaChain dashboard showing shipment risk"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/highlights-dark.svg"><img src="assets/highlights-light.svg" alt="Highlights: 1st place at the UMD Smith Agentic AI Challenge 2026; 3x faster production QA inference at BeeBox Studios; IEEE IDCIoT 2024 publication; 4 live demos." width="100%"></picture>
+### PharmaChain
 
-<br>
+Spots medicine shipments at risk and proposes a plan. My part: the Route and Triage agents, their REST API and the LLM router.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-work-dark.svg"><img src="assets/title-work-light.svg" alt="Featured Work" width="100%"></picture>
+**12–15 s** from alert to an approved action plan, versus the usual 6–8 hours
 
-<p align="center">
-  <a href="https://github.com/MukulRay1603/SmithAgenticAIChallenge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pharmachain-dark.svg"><img src="assets/card-pharmachain-light.svg" alt="PharmaChain" width="49%"></picture></a>
-  <a href="https://github.com/MukulRay1603/promise-ledger"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-promise-dark.svg"><img src="assets/card-promise-light.svg" alt="Promise Ledger" width="49%"></picture></a>
-</p>
+[Live demo](https://ai-cargo-monitor-prod.vercel.app) · [Code](https://github.com/MukulRay1603/SmithAgenticAIChallenge) · <sub>LangGraph, FastAPI, XGBoost</sub>
 
-<p align="center">
-  <a href="https://github.com/MukulRay1603/Irminsul"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-irminsul-dark.svg"><img src="assets/card-irminsul-light.svg" alt="Irminsul" width="49%"></picture></a>
-  <a href="https://github.com/MukulRay1603/project-recon"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-recon-dark.svg"><img src="assets/card-recon-light.svg" alt="RECON" width="49%"></picture></a>
-</p>
+<br clear="left">
 
-<p align="center">
-  <a href="https://github.com/MukulRay1603/nemesis-boss-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nemesis-dark.svg"><img src="assets/card-nemesis-light.svg" alt="Nemesis" width="49%"></picture></a>
-  <a href="https://ieeexplore.ieee.org/document/10467441"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-vrgen-dark.svg"><img src="assets/card-vrgen-light.svg" alt="Voice-Driven Panoramic VR Generation (IEEE IDCIoT 2024)" width="49%"></picture></a>
-</p>
+<a href="https://promise-ledger.web.app"><picture><source media="(min-width: 1100px)" srcset="assets/promise-ledger-side.svg"><img align="left" src="assets/promise-ledger.webp" alt="Promise Ledger showing a housing deal checked against its records"></picture></a>
 
-<p align="center">
-  <a href="https://github.com/MukulRay1603/Empath-RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-empathrag-dark.svg"><img src="assets/card-empathrag-light.svg" alt="EmpathRAG" width="49%"></picture></a>
-  <a href="https://github.com/MukulRay1603/DocPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-docpilot-dark.svg"><img src="assets/card-docpilot-light.svg" alt="DocPilot" width="49%"></picture></a>
-</p>
+### Promise Ledger
 
-<br>
+Turns a housing deal’s public records into one checked receipt of its affordable-home promises.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-live-dark.svg"><img src="assets/title-live-light.svg" alt="Try It Live" width="100%"></picture>
+**811 pages** of real county records: all 21 Prince George’s County, MD PILOT agreements since 2023
 
-<div align="center">
+[Live demo](https://promise-ledger.web.app) · [Video](https://youtu.be/3b3ajUkLolA) · [Code](https://github.com/MukulRay1603/promise-ledger) · <sub>Python, FastAPI, Gemini, Cloud Run, Firestore</sub>
 
-<a href="https://ai-cargo-monitor-prod.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-demo-pharmachain-dark.svg"><img src="assets/btn-demo-pharmachain-light.svg" alt="PharmaChain live demo" height="44"></picture></a>
-<a href="https://promise-ledger.web.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-demo-promise-dark.svg"><img src="assets/btn-demo-promise-light.svg" alt="Promise Ledger live demo" height="44"></picture></a>
-<a href="https://huggingface.co/spaces/MukulRay/recon"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-demo-recon-dark.svg"><img src="assets/btn-demo-recon-light.svg" alt="RECON live demo" height="44"></picture></a>
-<a href="https://mukulray-irminsul.hf.space"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-demo-irminsul-dark.svg"><img src="assets/btn-demo-irminsul-light.svg" alt="Irminsul live demo" height="44"></picture></a>
-<a href="https://eldervale-game.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-demo-eldervale-dark.svg"><img src="assets/btn-demo-eldervale-light.svg" alt="Play Eldervale" height="44"></picture></a>
+<br clear="left">
 
-</div>
+<a href="https://mukulray-irminsul.hf.space"><picture><source media="(min-width: 1100px)" srcset="assets/irminsul-side.svg"><img align="left" src="assets/irminsul.webp" alt="Irminsul answering a question with its source"></picture></a>
 
-<br>
+### Irminsul
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-toolkit-dark.svg"><img src="assets/title-toolkit-light.svg" alt="Toolkit" width="100%"></picture>
+A Genshin Impact Q&A assistant that cites every answer and updates itself after each patch. Unofficial fan project.
 
-<div align="center">
+**91.3%** correct on the live site: 126 of 138 answers, mostly stat lookups (4 Dec 2026)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.svg"><img src="assets/toolkit-light.svg" alt="Toolkit: Python, PyTorch, Hugging Face, LangChain, scikit-learn, ONNX, Ray, CUDA, FastAPI, Docker, AWS, GitHub Actions, MLflow, Unity, Git, OpenCV" width="100%"></picture>
+[Live demo](https://mukulray-irminsul.hf.space) · [Test results](https://mukulray-irminsul.hf.space/results) · [Code](https://github.com/MukulRay1603/Irminsul) · <sub>Hybrid search, re-ranking, FastAPI, ONNX</sub>
 
-**GenAI & agents** · LangGraph · LangChain · RAG · QLoRA / LoRA · Pinecone · FAISS · Guardrails<br>
-**ML & RL** · PyTorch · XGBoost · Ray RLlib · Unity ML-Agents · Hugging Face Transformers<br>
-**MLOps** · MLflow · ONNX · Docker · GitHub Actions · AWS (EC2, S3)<br>
-**Languages** · Python · SQL · C# · C · C++
+<br clear="left">
 
-</div>
+<a href="https://mukulray1603.github.io/nemesis/"><picture><source media="(min-width: 1100px)" srcset="assets/nemesis-side.svg"><img align="left" src="assets/nemesis.webp" alt="Nemesis, the boss fight in Unity"></picture></a>
 
-<br>
+### Nemesis
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-journal-dark.svg"><img src="assets/title-journal-light.svg" alt="From the Journal" width="100%"></picture>
+A Unity boss whose every move comes from a PPO policy, trained in a self-play league.
 
-- **[Nemesis: What Testing My RL Boss in the Real Game Showed](https://mukulray1603.github.io/journal.html)** · Nov 2026
-- **[Rebuilding Irminsul: From Demo to Something You Can Trust](https://mukulray1603.github.io/journal.html)** · Nov 2026
-- **[Human vs AI Playtesters: 22 Issues, Only 2 in Common](https://mukulray1603.github.io/journal.html)** · Oct 2026
-- **[I Built a Two-Player Mystery Game in 3.5 Weeks](https://mukulray1603.github.io/journal.html)** · Oct 2026
-- **[6 Vikings, 2 Continents, 1 Server](https://mukulray1603.github.io/journal.html)** · Sep 2026
+**35% → 48%** win rate against the strongest AI hunter, before and after the new stamina rule
 
-<br>
+[Play in browser](https://mukulray1603.github.io/nemesis/) · [Code](https://github.com/MukulRay1603/nemesis-boss-ai) · <sub>PPO, Ray RLlib, ONNX, Unity Sentis</sub>
 
-<div align="center">
+<br clear="left">
 
-**M.S. Applied Machine Learning, University of Maryland** · Open to AI Engineer, Forward Deployed Engineer and AI/ML roles in GenAI, agentic AI, LLMOps and game AI
+<a href="https://mukulray1603.github.io/project-recon/"><picture><source media="(min-width: 1100px)" srcset="assets/recon-side.svg"><img align="left" src="assets/recon.webp" alt="RECON marking which claims in an answer hold up"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" alt="Thanks for stopping by." width="100%"></picture>
+### RECON
 
-</div>
+Ask a machine learning research question and see which claims in the answer hold up.
+
+**3 verdicts:** each cited claim is marked backed, partly backed or not backed by its paper
+
+[Live app](https://mukulray1603.github.io/project-recon/) · [Code](https://github.com/MukulRay1603/project-recon) · <sub>LangGraph, FastAPI, OpenAlex, Semantic Scholar</sub>
+
+<br clear="left">
+
+## More projects
+
+- **[Eldervale](https://eldervale-game.netlify.app):** a two-player co-op mystery in the browser, built with Three.js and WebRTC ([code](https://github.com/MukulRay1603/eldervale))
+- **[EmpathRAG](https://mukulray1603.github.io/Empath-RAG/):** points University of Maryland students to the right campus office, entirely in the browser ([code](https://github.com/MukulRay1603/Empath-RAG))
+- **[VR Generation](https://ieeexplore.ieee.org/document/10467441):** a peer-reviewed speech to 360° image pipeline (IEEE IDCIoT 2024)
+- **[DocPilot](https://github.com/MukulRay1603/DocPilot):** answers questions about your documents, with role-based access and an audit log
+
+## Toolkit
+
+<table>
+<tr><td><b>Languages</b></td><td>Python, SQL, C#</td></tr>
+<tr><td><b>GenAI</b></td><td>LangGraph, LangChain, RAG, QLoRA, FAISS, Pinecone, pgvector</td></tr>
+<tr><td><b>ML and RL</b></td><td>PyTorch, Hugging Face Transformers, XGBoost, Ray RLlib, Unity ML-Agents</td></tr>
+<tr><td><b>MLOps</b></td><td>FastAPI, Docker, ONNX, MLflow, AWS, GitHub Actions</td></tr>
+<tr><td><b>Evaluation and safety</b></td><td>Ragas, LLM-as-a-Judge, NLI Guardrails, NeMo Guardrails, SHAP</td></tr>
+</table>
+
+## Writing
+
+From my [journal](https://mukulray1603.github.io/journal.html):
+
+- Promise Ledger: A Receipt for Every Housing Promise (Dec 2026)
+- Nemesis: What Testing My RL Boss in the Real Game Showed (Nov 2026)
+- Rebuilding Irminsul: From Demo to Something You Can Trust (Nov 2026)
