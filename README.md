@@ -9,68 +9,73 @@ I build agent and RAG systems that real people use. M.S. in Applied Machine Lear
 ## Highlights
 
 - **1st place, $4K prize:** PharmaChain at the UMD Smith Agentic AI Challenge 2026, team of five
-- **3× faster:** production question answering at BeeBox Studios, 185 → 62 ms P95
+- **3× faster:** production question answering at BeeBox Studios, 185&nbsp;→&nbsp;62&nbsp;ms P95 (AI Research Intern, 2023 to 2024)
 - **IEEE published:** voice-driven panoramic VR, IDCIoT 2024 ([paper](https://ieeexplore.ieee.org/document/10467441))
 
 ## Selected work
 
-<a href="https://ai-cargo-monitor-prod.vercel.app"><picture><source media="(min-width: 1100px)" srcset="assets/pharmachain-side.svg"><img align="left" src="assets/pharmachain.webp" alt="PharmaChain dashboard showing shipment risk"></picture></a>
+<a href="https://ai-cargo-monitor-prod.vercel.app"><picture><source media="(min-width: 1260px)" srcset="assets/pharmachain-side.svg"><source media="(min-width: 1012px)" srcset="assets/pharmachain-mid.svg"><img align="left" src="assets/pharmachain-full.svg" alt="PharmaChain dashboard showing shipment risk"></picture></a>
 
 ### PharmaChain
 
 Spots medicine shipments at risk and proposes a plan. My part: the Route and Triage agents, their REST API and the LLM router.
 
-**12–15 s** from alert to an approved action plan, versus the usual 6–8 hours
+**12–15 s** from alert to an action plan ready for approval, versus the usual 6–8&nbsp;hours
 
-[Live demo](https://ai-cargo-monitor-prod.vercel.app) · [Code](https://github.com/MukulRay1603/SmithAgenticAIChallenge) · <sub>LangGraph, FastAPI, XGBoost</sub>
+LangGraph, FastAPI, XGBoost<br>
+[Live demo](https://ai-cargo-monitor-prod.vercel.app) · [Code](https://github.com/MukulRay1603/SmithAgenticAIChallenge)
 
 <br clear="left">
 
-<a href="https://promise-ledger.web.app"><picture><source media="(min-width: 1100px)" srcset="assets/promise-ledger-side.svg"><img align="left" src="assets/promise-ledger.webp" alt="Promise Ledger showing a housing deal checked against its records"></picture></a>
+<a href="https://promise-ledger.web.app"><picture><source media="(min-width: 1260px)" srcset="assets/promise-ledger-side.svg"><source media="(min-width: 1012px)" srcset="assets/promise-ledger-mid.svg"><img align="left" src="assets/promise-ledger-full.svg" alt="Promise Ledger map of affordable homes in Prince George's County"></picture></a>
 
 ### Promise Ledger
 
 Turns a housing deal’s public records into one checked receipt of its affordable-home promises.
 
-**811 pages** of real county records: all 21 Prince George’s County, MD PILOT agreements since 2023
+**811 pages** of county records: all 21 Prince George’s County, Maryland housing tax-break agreements since 2023
 
-[Live demo](https://promise-ledger.web.app) · [Video](https://youtu.be/3b3ajUkLolA) · [Code](https://github.com/MukulRay1603/promise-ledger) · <sub>Python, FastAPI, Gemini, Cloud Run, Firestore</sub>
+Python, FastAPI, Gemini, Cloud Run, Firestore<br>
+[Live demo](https://promise-ledger.web.app) · [Video](https://youtu.be/3b3ajUkLolA) · [Code](https://github.com/MukulRay1603/promise-ledger)
 
 <br clear="left">
 
-<a href="https://mukulray-irminsul.hf.space"><picture><source media="(min-width: 1100px)" srcset="assets/irminsul-side.svg"><img align="left" src="assets/irminsul.webp" alt="Irminsul answering a question with its source"></picture></a>
+<a href="https://mukulray-irminsul.hf.space"><picture><source media="(min-width: 1260px)" srcset="assets/irminsul-side.svg"><source media="(min-width: 1012px)" srcset="assets/irminsul-mid.svg"><img align="left" src="assets/irminsul-full.svg" alt="Irminsul home page with a search box and example questions"></picture></a>
 
 ### Irminsul
 
 A Genshin Impact Q&A assistant that cites every answer and updates itself after each patch. Unofficial fan project.
 
-**91.3%** correct on the live site: 126 of 138 answers, mostly stat lookups (4 Dec 2026)
+**122 of 128** test questions right on the live site, mostly stat lookups; 48 of 80 real player questions, goal 85% (Dec 2026)
 
-[Live demo](https://mukulray-irminsul.hf.space) · [Test results](https://mukulray-irminsul.hf.space/results) · [Code](https://github.com/MukulRay1603/Irminsul) · <sub>Hybrid search, re-ranking, FastAPI, ONNX</sub>
+Hybrid search, re-ranking, FastAPI, ONNX<br>
+[Live demo](https://mukulray-irminsul.hf.space) · [Test results](https://mukulray-irminsul.hf.space/results) · [Code](https://github.com/MukulRay1603/Irminsul)
 
 <br clear="left">
 
-<a href="https://mukulray1603.github.io/nemesis/"><picture><source media="(min-width: 1100px)" srcset="assets/nemesis-side.svg"><img align="left" src="assets/nemesis.webp" alt="Nemesis, the boss fight in Unity"></picture></a>
+<a href="https://mukulray1603.github.io/#projects"><picture><source media="(min-width: 1260px)" srcset="assets/nemesis-side.svg"><source media="(min-width: 1012px)" srcset="assets/nemesis-mid.svg"><img align="left" src="assets/nemesis-full.svg" alt="Nemesis, the boss fight in Unity"></picture></a>
 
 ### Nemesis
 
 A Unity boss whose every move comes from a PPO policy, trained in a self-play league.
 
-**35% → 48%** win rate against the strongest AI hunter, before and after the new stamina rule
+**35% → 48%** win rate against the strongest version 3.0 hunter, after a new stamina rule and retraining
 
-[Play in browser](https://mukulray1603.github.io/nemesis/) · [Code](https://github.com/MukulRay1603/nemesis-boss-ai) · <sub>PPO, Ray RLlib, ONNX, Unity Sentis</sub>
+PPO, Ray RLlib, ONNX, Unity Sentis<br>
+[On my portfolio](https://mukulray1603.github.io/#projects) · [Code](https://github.com/MukulRay1603/nemesis-boss-ai)
 
 <br clear="left">
 
-<a href="https://mukulray1603.github.io/project-recon/"><picture><source media="(min-width: 1100px)" srcset="assets/recon-side.svg"><img align="left" src="assets/recon.webp" alt="RECON marking which claims in an answer hold up"></picture></a>
+<a href="https://mukulray1603.github.io/project-recon/"><picture><source media="(min-width: 1260px)" srcset="assets/recon-side.svg"><source media="(min-width: 1012px)" srcset="assets/recon-mid.svg"><img align="left" src="assets/recon-full.svg" alt="RECON marking which claims in an answer hold up"></picture></a>
 
 ### RECON
 
 Ask a machine learning research question and see which claims in the answer hold up.
 
-**3 verdicts:** each cited claim is marked backed, partly backed or not backed by its paper
+Each cited claim is marked backed, partly backed or not backed by its paper.
 
-[Live app](https://mukulray1603.github.io/project-recon/) · [Code](https://github.com/MukulRay1603/project-recon) · <sub>LangGraph, FastAPI, OpenAlex, Semantic Scholar</sub>
+LangGraph, FastAPI, OpenAlex, Semantic Scholar<br>
+[Live app](https://mukulray1603.github.io/project-recon/) · [Code](https://github.com/MukulRay1603/project-recon)
 
 <br clear="left">
 
@@ -85,7 +90,7 @@ Ask a machine learning research question and see which claims in the answer hold
 
 <table>
 <tr><td><b>Languages</b></td><td>Python, SQL, C#</td></tr>
-<tr><td><b>GenAI</b></td><td>LangGraph, LangChain, RAG, QLoRA, FAISS, Pinecone, pgvector</td></tr>
+<tr><td><b>GenAI</b></td><td>LangGraph, LangChain, RAG, QLoRA, FAISS, Pinecone</td></tr>
 <tr><td><b>ML and RL</b></td><td>PyTorch, Hugging Face Transformers, XGBoost, Ray RLlib, Unity ML-Agents</td></tr>
 <tr><td><b>MLOps</b></td><td>FastAPI, Docker, ONNX, MLflow, AWS, GitHub Actions</td></tr>
 <tr><td><b>Evaluation and safety</b></td><td>Ragas, LLM-as-a-Judge, NLI Guardrails, NeMo Guardrails, SHAP</td></tr>
@@ -93,8 +98,6 @@ Ask a machine learning research question and see which claims in the answer hold
 
 ## Writing
 
-From my [journal](https://mukulray1603.github.io/journal.html):
-
-- Promise Ledger: A Receipt for Every Housing Promise (Dec 2026)
-- Nemesis: What Testing My RL Boss in the Real Game Showed (Nov 2026)
-- Rebuilding Irminsul: From Demo to Something You Can Trust (Nov 2026)
+- [Promise Ledger: A Receipt for Every Housing Promise](https://mukulray1603.github.io/journal.html) (Dec 2026)
+- [Nemesis: What Testing My RL Boss in the Real Game Showed](https://mukulray1603.github.io/journal.html) (Nov 2026)
+- [Rebuilding Irminsul: From Demo to Something You Can Trust](https://mukulray1603.github.io/journal.html) (Nov 2026)
