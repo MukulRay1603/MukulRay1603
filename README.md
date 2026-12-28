@@ -44,9 +44,9 @@ Python, FastAPI, Gemini, Cloud Run, Firestore<br>
 
 ### Irminsul
 
-A Genshin Impact Q&A assistant that cites every answer and updates itself after each patch. Unofficial fan project.
+A Genshin Impact Q&A assistant that cites its sources and refreshes its data daily. Unofficial fan project.
 
-**122 of 128** test questions right on the live site, mostly stat lookups; 48 of 80 real player questions, goal 85% (Dec 2026)
+**122 of 128** test questions pass on the live site, mostly stat lookups (24 Dec 2026)
 
 Hybrid search, re-ranking, FastAPI, ONNX<br>
 [Live demo](https://mukulray-irminsul.hf.space) · [Test results](https://mukulray-irminsul.hf.space/results) · [Code](https://github.com/MukulRay1603/Irminsul)
