@@ -93,7 +93,7 @@ LangGraph, FastAPI, OpenAlex, Semantic Scholar<br>
 <tr><td><b>GenAI</b></td><td>LangGraph, LangChain, RAG, QLoRA, FAISS, Pinecone</td></tr>
 <tr><td><b>ML and RL</b></td><td>PyTorch, Hugging Face Transformers, XGBoost, Ray RLlib, Unity ML-Agents</td></tr>
 <tr><td><b>MLOps</b></td><td>FastAPI, Docker, ONNX, MLflow, AWS, GitHub Actions</td></tr>
-<tr><td><b>Evaluation and safety</b></td><td>Ragas, LLM-as-a-Judge, NLI Guardrails, NeMo Guardrails, SHAP</td></tr>
+<tr><td><b>Evaluation and safety</b></td><td>Ragas, LLM-as-a-Judge, NLI Guardrails, SHAP</td></tr>
 </table>
 
 ## Writing
